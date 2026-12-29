@@ -1,0 +1,43 @@
+name: Unpack play
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          rm -rf /tmp/x play
+          mkdir -p /tmp/x play
+          unzip -q darijadev-quiz-pwa.zip -d /tmp/x
+          find /tmp/x -type f | sort
+          src=/tmp/x
+          if [ -d /tmp/x/play ]; then
+            src=/tmp/x/play
+          elif [ ! -f /tmp/x/index.html ]; then
+            d=$(find /tmp/x -mindepth 2 -maxdepth 3 -name index.html | head -1)
+            src=$(dirname "$d")
+          fi
+          cp -a "$src"/. play/
+          rm -rf play/__MACOSX
+          find play -name .DS_Store -delete
+          test -f play/index.html
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          btn = '<p><a class="btn" style="font-size:1.25rem;padding:16px 30px" href="https://anassedagdage-code.github.io/darijadev-quiz/play/">La3b daba bla téléchargement — iPhone w Android</a></p>\n'
+          if 'darijadev-quiz/play/' not in s:
+              marker = '<p><a class="btn" href="https://github.com/anassedagdage-code/darijadev-quiz/releases'
+              assert marker in s, 'APK button marker not found'
+              s = s.replace(marker, btn + marker, 1)
+              p.write_text(s, encoding='utf-8')
+          PY
+          rm darijadev-quiz-pwa.zip .github/workflows/unpack-play.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Ajouter version web jouable dans play/'
+          git push
