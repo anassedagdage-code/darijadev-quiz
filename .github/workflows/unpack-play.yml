@@ -13,27 +13,18 @@ jobs:
           mkdir -p /tmp/x play
           unzip -q darijadev-quiz-pwa.zip -d /tmp/x
           find /tmp/x -type f | sort
-          src=/tmp/x
-          if [ -d /tmp/x/play ]; then
-            src=/tmp/x/play
-          elif [ ! -f /tmp/x/index.html ]; then
-            d=$(find /tmp/x -mindepth 2 -maxdepth 3 -name index.html | head -1)
-            src=$(dirname "$d")
-          fi
-          cp -a "$src"/. play/
-          rm -rf play/__MACOSX
-          find play -name .DS_Store -delete
+          cp -a /tmp/x/play/. play/
           test -f play/index.html
+          grep -n 'DarijaDevQuiz.apk' index.html || true
           python3 - <<'PY'
           import pathlib
           p = pathlib.Path('index.html')
-          s = p.read_text(encoding='utf-8')
+          lines = p.read_text(encoding='utf-8').splitlines(keepends=True)
           btn = '<p><a class="btn" style="font-size:1.25rem;padding:16px 30px" href="https://anassedagdage-code.github.io/darijadev-quiz/play/">La3b daba bla téléchargement — iPhone w Android</a></p>\n'
-          if 'darijadev-quiz/play/' not in s:
-              marker = '<p><a class="btn" href="https://github.com/anassedagdage-code/darijadev-quiz/releases'
-              assert marker in s, 'APK button marker not found'
-              s = s.replace(marker, btn + marker, 1)
-              p.write_text(s, encoding='utf-8')
+          if not any('darijadev-quiz/play/' in x for x in lines):
+              i = next(i for i, x in enumerate(lines) if 'DarijaDevQuiz.apk' in x)
+              lines.insert(i, btn)
+              p.write_text(''.join(lines), encoding='utf-8')
           PY
           rm darijadev-quiz-pwa.zip .github/workflows/unpack-play.yml
           git config user.name 'github-actions[bot]'
