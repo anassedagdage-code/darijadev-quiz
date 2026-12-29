@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DarijaDev Quiz: quiz programmation b Darija — Python, HTML, CSS, JavaScript, PHP, SQL w C. Khdam f Android w iPhone men navigateur, bla téléchargement.">
+<meta name="theme-color" content="#08172e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DarijaDev Quiz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>DarijaDev — Quiz Programmation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(160deg,#08172e,#123a6d 55%,#0e5a6d);color:#fff;min-height:100vh;padding:18px 15px 34px}
+.wrap{max-width:580px;margin:0 auto}
+#intro{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 38%,#164e7e,#08172e 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s,transform .5s}
+#intro.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+.ring{position:absolute;width:230px;height:230px;border:3px solid rgba(34,211,238,.5);border-top-color:#a3e635;border-radius:50%;animation:spin 1.6s linear infinite}
+.ring.r2{width:290px;height:290px;animation-direction:reverse;border-top-color:#fb923c;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro img{width:170px;height:170px;border-radius:36px;box-shadow:0 18px 55px rgba(0,0,0,.55);animation:pop 1s cubic-bezier(.2,1.6,.4,1) both;position:relative}
+@keyframes pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}60%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+#intro h1{font-size:44px;margin-top:26px;letter-spacing:.5px}
+#intro h1 span{display:inline-block;opacity:0;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.dev{color:#22d3ee}.tagline{opacity:.88;margin-top:8px;font-size:17px;animation:rise .6s .9s both}
+.loadbar{width:210px;height:8px;background:rgba(255,255,255,.16);border-radius:99px;margin-top:28px;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#22d3ee,#fb923c);animation:load 3.8s ease both}
+.skipbtn{margin-top:24px;padding:12px 30px;font-size:17px;font-weight:850;border:2px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.12);color:#fff;animation:rise .6s 1.1s both}
+@keyframes load{to{width:100%}}
+header{text-align:center;margin:6px 0 16px}header img{width:92px;height:92px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+h1{font-size:31px;margin-top:8px}.sub{opacity:.86;margin-top:4px;line-height:1.45}
+h2{font-size:21px;margin:18px 0 10px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lang{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:17px 13px;text-align:left}
+.lang b{font-size:21px;display:block}.lang small{opacity:.82;line-height:1.4;display:block;margin-top:5px}
+.lang .ico{font-size:27px;font-weight:900}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:19px}
+.series{display:grid;grid-template-columns:1fr;gap:9px}
+.serie{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:15px;padding:13px 14px}
+.serie .num{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(135deg,#22d3ee,#2563eb)}
+.serie b{display:block;font-size:16px}.serie small{opacity:.8}.serie .best{margin-left:auto;font-weight:800;color:#a3e635;white-space:nowrap}
+.back{border:0;background:rgba(255,255,255,.13);color:#fff;border-radius:12px;padding:11px 15px;font-weight:800;margin-bottom:14px}
+.meta{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;gap:8px}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-bottom:17px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#22d3ee,#fb923c);transition:width .35s}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:800;margin-bottom:12px;background:rgba(34,211,238,.2)}
+.q{font-size:20px;font-weight:750;line-height:1.45;margin-bottom:14px}
+pre{background:#071426;border:1px solid rgba(255,255,255,.15);color:#a3e635;padding:14px;border-radius:13px;overflow-x:auto;font-size:15.5px;line-height:1.55;margin-bottom:15px;white-space:pre-wrap}
+button.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;margin:10px 0;padding:14px 15px;font-size:16.5px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff}
+button.opt .letter{flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:950;font-size:18px;background:linear-gradient(135deg,#f59e0b,#f43f5e);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+button.opt .optText{flex:1;line-height:1.4;overflow-wrap:anywhere}
+button.opt.good .letter{background:#fff;color:#16a34a}button.opt.bad .letter{background:#fff;color:#dc2626}
+button.opt.good{background:#16a34a;border-color:#4ade80}button.opt.bad{background:#dc2626;border-color:#f87171}
+.feedback{display:none;margin-top:14px;padding:13px 15px;border-radius:12px;background:rgba(34,211,238,.14);line-height:1.55}
+.next{display:none;width:100%;margin-top:16px;padding:16px;font-size:17px;font-weight:850;border:0;border-radius:14px;background:linear-gradient(90deg,#fb923c,#f43f5e);color:#fff}
+.score{font-size:66px;font-weight:950;text-align:center}.center{text-align:center;line-height:1.55}
+.bigbtn{width:100%;margin-top:13px;padding:16px;font-size:17px;font-weight:850;border:0;border-radius:14px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#fff}
+.ghostbtn{width:100%;margin-top:11px;padding:15px;font-size:16px;font-weight:800;border:2px solid rgba(255,255,255,.25);border-radius:14px;background:transparent;color:#fff}
+.hidden{display:none!important}
+.wrap{position:relative}
+pre{direction:ltr;text-align:left}
+</style></head><body>
+<div id="intro"><div class="ring"></div><div class="ring r2"></div><img src="logo.png" alt="DarijaDev">
+<h1 id="introTitle"></h1><div class="tagline">Marhba bikom fi DarijaDev</div><div class="loadbar"><i></i></div><button id="skipIntro" class="skipbtn">Dkhol &gt;&gt;</button><audio id="introAudio" src="intro.mp3" preload="auto"></audio></div>
+
+<div class="wrap">
+<section id="home">
+<header><img src="logo.png" alt="DarijaDev"><h1>Darija<span class="dev">Dev</span></h1>
+<p class="sub" id="homeSub"></p></header>
+<h2 id="chooseLangTitle">🎯 Khtar logha</h2><div class="langs" id="langs"></div>
+</section>
+
+<section id="seriesScreen" class="hidden">
+<button class="back" id="backLangsBtn" onclick="showHome()">← Rje3 l loghat</button>
+<header><img src="logo.png" alt=""><h1 id="seriesTitle"></h1><p class="sub" id="seriesSub"></p></header>
+<div class="series" id="seriesList"></div>
+</section>
+
+<section id="quizScreen" class="hidden">
+<button class="back" id="quitBtn" onclick="quitQuiz()">← Khrej men série</button>
+<div class="card">
+<div class="meta"><span id="qCount"></span><span id="qScore"></span></div>
+<div class="bar"><i id="qBar"></i></div>
+<span class="pill" id="qTag"></span>
+<div class="q" id="qText"></div><pre id="qCode" class="hidden"></pre>
+<div id="qOpts"></div><div class="feedback" id="qFeedback"></div><button class="next" id="nextBtn" onclick="nextQ()">Sou2al li jay →</button>
+</div></section>
+
+<section id="resultScreen" class="hidden"><div class="card center">
+<img src="logo.png" style="width:92px;height:92px;border-radius:22px" alt="">
+<h2 id="resTitle"></h2><div class="score" id="resScore"></div>
+<p id="resDetail"></p><p id="resMsg" style="margin-top:8px"></p>
+<button class="bigbtn" id="nextSerieBtn" onclick="playNextSerie()">Série li jaya →</button>
+<button class="ghostbtn" id="retryBtn" onclick="retrySerie()">↻ 3awed nafs série</button>
+<button class="ghostbtn" id="backSeriesBtn" onclick="backToSeries()">Rje3 l sériyat</button>
+<button class="ghostbtn" id="otherLangBtn" onclick="showHome()">Khtar logha okhra</button>
+</div></section>
+
+</div>
+
+<script>
+/*__GEN_START__*/
+const TOPICS={
+Python:["Variables","Anwa3 bayanat","Nossoss (Strings)","print w input","3amaliyat (Opérateurs)","Chorot if / else","Hal9at for","Hal9at while","Listat","Tuples","9awamis (Dictionaries)","Sets","Dawwal (Fonctions)","return w paramètres","Modules w import","Milaffat","Akhata2: try / except","Classes w objets","Wirata (Héritage)","List comprehension","Lambda w dawwal mota9addima","JSON","Regex (Expressions régulières)","Décorateurs","Générateurs","API b requests","9a3idat bayanat SQLite","Flask: awwal site","Ikhtibarat w tas7i7 akhata2","Machrou3 akhir: Python"],
+HTML:["Binyat saf7at HTML","3anawin w faqarat","Rawabit (a)","Sowar (img)","Listat ul / ol","Jadawil","Formulaires: input","Formulaires: boutons w labels","Balises sémantiques","Div w span","Attributs id w class","Meta w head","Sawt w vidéo","Iframes","Accessibilité (souhoulat isti3mal)","Asasiyyat SEO","7orof khassa","Masarat milaffat","Formulaires mota9addima","Validation HTML","Canvas","SVG","Takhzin ma7alli","Drag and drop","Ta7did maw9i3","Web workers","A7san momarasat","HTML w CSS m3a be3diyathom","HTML w JavaScript","Machrou3 akhir: HTML"],
+CSS:["Sélecteurs","Alwan","Nass w khotot","Box model","Margin w padding","7odod w dilal","Display block / inline","Tamawdo3 (Position)","Flexbox: ma7awir","Flexbox: alignement","Grid: a3mida","Grid: manati9","Responsive design","Media queries","Wa7adat px / % / rem","Variables CSS","Transitions","Animations","Transform","Pseudo-classes","Pseudo-éléments","Sowar w khalfiyat","Formulaires b style","Tana99ol w menus","Cartes w boutons","Mode modlim (Dark)","Accessibilité basariya","Performance CSS","Frameworks CSS","Machrou3 akhir: CSS"],
+JavaScript:["Variables let / const","Anwa3 bayanat","Strings","3amaliyat (Opérateurs)","Chorot","Hal9at for","Hal9at while","Jadawil","Objets","Dawwal (Fonctions)","Dawwal sahmiya (Arrow)","DOM: ikhtiyar elements","DOM: tabdil elements","A7dat (Événements)","Formulaires","JSON","localStorage","Timers setTimeout","Wo3od (Promises)","async / await","Fetch API","Akhata2: try / catch","Classes","Modules","Array methods map/filter","Destructuring","Spread operator","Regex","A7san momarasat","Machrou3 akhir: JavaScript"],
+PHP:["Variables $","Anwa3 bayanat","Strings","3amaliyat (Opérateurs)","Chorot","Hal9at for","Hal9at while","Jadawil mofahrasa","Jadawil irtibatiya","Dawwal (Fonctions)","Formulaires GET","Formulaires POST","Jalasat (Sessions)","Cookies","Milaffat","include w require","Akhata2","Classes w objets","Wirata (Héritage)","PDO: ittisal","PDO: SELECT","PDO: INSERT","Aman formulaires","Tachfir kalimat sirr (Hash)","JSON","API REST","Raf3 milaffat","Irsal email","A7san momarasat","Machrou3 akhir: PHP"],
+SQL:["Asasiyyat SELECT","WHERE","ORDER BY","LIMIT","DISTINCT","3amaliyat mo9arana","AND / OR / NOT","LIKE","IN w BETWEEN","Dalalat COUNT","SUM / AVG","MIN / MAX","GROUP BY","HAVING","INSERT","UPDATE","DELETE","CREATE TABLE","Anwa3 a3mida","Mifta7 asasi","Mifta7 khariji","JOIN inner","JOIN left","Isti3lamat far3iya","Views (VIEW)","Index","Mo3amalat (Transactions)","Tatbi3 (Normalisation)","Aman: SQL Injection","Machrou3 akhir: SQL"],
+C:["Variables w anwa3","printf w scanf","3amaliyat (Opérateurs)","Conditions if","Hal9at for","Hal9at while","Jadawil","Strings char[]","Dawwal (Fonctions)","Paramètres w return","Asasiyyat pointeurs","Pointeurs w jadawil","Binyat (struct)","Milaffat (FILE)","Dakira: malloc","free w tasrib dakira","Salasel: string.h","Math math.h","Enum","Typedef","Préprocesseur: #define","Headers .h","Arguments dyal main","Jadawil 2D","Récursion","Tartib jadawil","Ba7t","Listat mortabita","A7san momarasat","Machrou3 akhir: C"]};
+const LANGS=[["Python","🐍","#3776ab"],["HTML","🌐","#e34f26"],["CSS","🎨","#1572b6"],["JavaScript","⚡","#b58900"],["PHP","🐘","#777bb4"],["SQL","🗄️","#0e7c86"],["C","🔧","#555555"]];
+
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeQ(q,code,correct,wrongs){return{q:q,code:code||"",correct:String(correct),wrongs:wrongs.map(String)}}
+function numWrongs(v,r){let s=new Set(),d=[1,-1,2,-2,10,-10,5];for(let i=0;s.size<3;i++){let x=v+d[Math.floor(r()*d.length)]*(1+Math.floor(r()*3));if(x!==v)s.add(x)}return[...s]}
+
+/* ---- banques de faits: terme|description ---- */
+const HTML_FACTS=[["<h1>","akbar 3onwan f saf7a"],["<p>","faqra dyal nass"],["<a>","rabt kayddik l saf7a okhra"],["<img>","kaybeyyen soura"],["<ul>","lista bla tartib, b no9at"],["<ol>","lista b tartib, b ar9am"],["<li>","element wa7ed f lista"],["<table>","jadwal fih stor w a3mida"],["<tr>","satr wa7ed f jadwal"],["<td>","khana wa7da f jadwal"],["<form>","formulaire bach tsayfet ma3loumat"],["<input>","khana fin mosta3mil kaykteb"],["<button>","bouton kaytwarrak 3lih"],["<label>","ism kaychra7 khana f formulaire"],["<div>","sandou9 kayjma3 elements"],["<span>","sandou9 sghir west nass"],["<header>","ras saf7a wla 9ism"],["<footer>","ta7t saf7a"],["<nav>","menu dyal rawabit tana99ol"],["<main>","mo7tawa ra2issi dyal saf7a"],["<section>","9ism men saf7a, 3ndo mawdou3 wa7ed"],["<article>","mo7tawa mosta9ill, b7al ma9al"],["<br>","nzoul l satr jdid"],["<hr>","khatt ofo9i kayfssel bin mo7tawa"],["<strong>","nass mohimm, maktoub b ghlid"],["<em>","nass mayel, 3lih tarkiz"],["<title>","ism saf7a li kayban f onglet"],["<meta>","ma3loumat 3la saf7a, b7al charset"],["<link>","kayrbet milaf CSS b saf7a"],["<script>","kaydkhel code JavaScript f saf7a"],["<style>","kaydkhel code CSS west saf7a"],["<video>","kaybeyyen vidéo"],["<audio>","kaychaghel sawt"],["<select>","lista dyal ikhtiyarat katnzel"],["<option>","ikhtiyar wa7ed f lista"],["<textarea>","khana kbira bach tkteb nass twil"]];
+const CSS_FACTS=[["color","lawn nass"],["background-color","lawn khalfiya"],["font-size","7ajm khatt"],["font-family","naw3 khatt"],["font-weight","ghold khatt"],["text-align","maw9i3 nass: lissar, wast wla limen"],["margin","masafa li barra element"],["padding","masafa li dakhel element, bin mo7tawa w 7add"],["border","7odod element"],["border-radius","zawaya mdawra"],["width","3ard element"],["height","tol element"],["display:flex","kayratteb elements b Flexbox"],["justify-content","alignement 3la mi7war ra2issi f Flex"],["align-items","alignement 3la mi7war tanawi f Flex"],["gap","masafa bin elements f Flex wla Grid"],["grid-template-columns","a3midat Grid"],["position:absolute","element kayt7att b nisba l parent dyalo"],["position:fixed","element kayba9a tabet wakha katdir scroll"],["z-index","tartib taba9at: chkoun li lfou9"],["opacity","chafafiyat element"],["cursor:pointer","curseur kaywelli b7al yed mli kaykoun fou9 element"],["transition","taghyir kayw9a3 b tadrij w b souhoula"],["transform:scale()","kaykebber wla kayssagher element"],["box-shadow","dell li ta7t element"],["overflow:hidden","kaykhbbi ay 7aja kharjat 3la sandou9"],["line-height","irtifa3 satr nass"],["letter-spacing","masafa bin 7orof"],["text-decoration:none","kay7ayyed khatt li ta7t rabt"],["list-style:none","kay7ayyed no9at dyal lista"],["max-width","akbar 3ard momkin"],["min-height","asghar irtifa3 momkin"],["object-fit:cover","soura kat3ammer sandou9 bla ma tetchewwah"],["@media","styles 7asab 7ajm chacha"],["var(--x)","variable CSS"],[":hover","style kaytbeddel mli curseur kaykoun fou9 element"]];
+const SQL_FACTS=[["SELECT","kay9ra bayanat men jadwal"],["FROM","kaygoul men ay jadwal ghadi njibou bayanat"],["WHERE","kayssaffi stor b chart"],["ORDER BY","kayratteb natija"],["LIMIT","kay7added ch7al men satr ghadi yrje3"],["DISTINCT","kay7ayyed tikrar"],["COUNT(*)","kay7seb ch7al men satr kayn"],["SUM()","kayjma3 9iyam 3amoud"],["AVG()","kay7seb mo3addal"],["GROUP BY","kayjma3 stor f majmou3at"],["HAVING","kayssaffi majmou3at men be3d GROUP BY"],["INSERT INTO","kayzid satr jdid"],["UPDATE","kaybeddel bayanat deja kaynin"],["DELETE","kaymesa7 stor"],["CREATE TABLE","kayssayeb jadwal jdid"],["PRIMARY KEY","mo3arrif wa7ed l kol satr"],["FOREIGN KEY","rabt bin jadwal w jadwal akhor"],["JOIN","kayjma3 bayanat men jouj jadawil"],["LEFT JOIN","kayjib stor jadwal awwal kamlin, hta li ma 3ndhomch mo9abil"],["LIKE","ba7t b namat, w % kat3ni ay 7aja"],["BETWEEN","9ima bin jouj 7odod"],["IN","9ima wa7da men lista"],["IS NULL","9ima khawya, ya3ni ma kaynach"],["AS","ism mosta3ar l 3amoud wla jadwal"],["INDEX","kayserra3 ba7t f jadwal kbir"],["VIEW","isti3lam ma7foud, kaytsta3mel b7al jadwal"],["TRANSACTION","majmou3at 3amaliyat: ya kolchi ynja7, ya walo"],["DROP TABLE","kaymesa7 jadwal kamel b binya dyalo"],["ALTER TABLE","kaybeddel binyat jadwal"],["UNIQUE","nafs 9ima ma kat3awedch"]];
+
+
+HTML_FACTS.push(["<details>","mo7tawa kaytfta7 w kaytsedd b click"],["<summary>","3onwan details li kayban dima"],["<figure>","soura m3a wasf dyalha"],["<figcaption>","wasf soura"],["<blockquote>","i9tibas twil men masdar akhor"],["<code>","code west nass"],["<pre>","nass kay7afed 3la tanssi9 dyalo"],["<mark>","nass m3allem 3lih b lawn"],["<small>","nass sghir, b7al mola7adat"],["<sub>","nass ta7t satr, b7al H2O"],["<sup>","nass fou9 satr"],["<time>","tarikh wla wa9t"],["<aside>","mo7tawa janibi"],["<progress>","charit ta9addom"],["<meter>","9iyas dakhel majal ma3rouf"],["<datalist>","i9tira7at l khana"],["<fieldset>","majmou3at khanat formulaire"],["<legend>","3onwan fieldset"],["<picture>","soura katbadal 7asab chacha"],["<canvas>","rasm b JavaScript"],["<svg>","rosomat vectoriya"],["<iframe>","saf7a okhra west saf7a"],["<caption>","3onwan jadwal"],["<thead>","ras jadwal"],["<tbody>","jism jadwal"],["<th>","khana dyal 3onwan f jadwal"],["<abbr>","ikhtissar m3a char7 dyalo"],["<dialog>","nafida monbathi9a"],["<source>","masdar vidéo wla sawt wla soura"],["<track>","tarjamat vidéo"]);
+CSS_FACTS.push(["flex-direction","ittijah Flex: satr wla 3amoud"],["flex-wrap","elements kaynzlou l satr jdid ila ma b9atch blassa"],["order","tartib element f Flex wla Grid"],["flex-grow","element kaykber bach y3ammer blassa khawya"],["align-self","alignement dyal element wa7ed bo7dou"],["grid-area","minta9at element f Grid"],["float","element kay3oum 3la limen wla lissar"],["visibility:hidden","element mkhebbi, walakin blastou ba9ya"],["display:none","element mkhebbi w blastou ma ba9yach"],["display:grid","kayratteb elements b Grid"],["position:relative","element kayt7arrek b nisba l blastou asliya"],["position:sticky","kaylssa9 mli katwssel l maw9i3 mo7addad"],["overflow-x:auto","scroll ofo9i ila kan mo7tawa kbir"],["white-space:nowrap","nass ma kaynzelch l satr jdid"],["text-transform:uppercase","nass kamel b 7orof kbira"],["aspect-ratio","nisbat 3ard 3la irtifa3 dyal element"],["inset","top w right w bottom w left f da99a wa7da"],["filter:blur()","kaydir effet flou 3la element"],["scroll-behavior:smooth","scroll b souhoula"],["user-select:none","ma t9derch tختار nass".replace("tختار","tkhtar")],["pointer-events:none","element ma kaysta9belch clicks"],["outline","khatt dayr b element mli kaykoun 3lih focus"],["box-sizing:border-box","width kaychmel padding w border"],["background-size:cover","khalfiya kat3ammer sandou9"],["background-repeat:no-repeat","khalfiya ma kat3awedch"],["font-style:italic","khatt mayel"],["@keyframes","mara7il animation"],["animation-duration","moddat animation"],["object-position","maw9i3 soura west sandou9"],["direction:rtl","ittijah nass men limen l lissar"]);
+
+const CONCEPTS={
+Python:[["Chnou kaydir print()?","Kaybeyyen natija f chacha","Kay9ra men clavier","Kaymesa7 variable","Kayssayeb milaf"],["Kifach katkteb ta3li9 f Python?","# commentaire","// commentaire","/* commentaire */","-- commentaire"],["Chnou hiya lista f Python?","[1, 2, 3]","(1, 2, 3) ghir","{1: 2}","\"1,2,3\""],["Kifach katssayeb fonction f Python?","def smiya():","function smiya()","fun smiya():","proc smiya()"],["Chnou kaydir len()?","Kay7seb tol: ch7al men element wla 7arf","Kayzid element","Kayratteb lista","Kaymesa7 kolchi"],["Kifach katsta9bel ma3loumat men mosta3mil?","input()","scanf()","prompt()","read()"],["Chnou howa dictionnaire?","Azwaj: mifta7 w 9ima","Lista mratba","3adad 3achari","Hal9a"],["Kifach katjib module f Python?","import smiya","include smiya","using smiya","require smiya"],["Chnou kaydir append()?","Kayzid element f akhir lista","Kaymesa7 element","Kayratteb lista","Kay7seb majmou3"],["try / except kaytsta3mel bach...","Nta3amlou m3a akhata2 bla ma yw9ef programme","Hal9a","Nssaybou classe","Ghir n9raw milaf"],["Chnou hiya classe?","Namoudaj bach nssaybou objets","Variable","Hal9a","Fichier"],["JSON kaytsta3mel bach...","Ntbaddlou bayanat b format nass monaddam","Images","Sons","Ghir 9a3idat bayanat"],["Flask howa...","Framework web sghir b Python","9a3idat bayanat","Mo7arrir code","Motassaffi7"],["requests kaytsta3mel bach...","Nssayftou talabat HTTP l API","Rasm","Audio","Compilation"],["sqlite3 kaytsta3mel bach...","Nkhadmou b 9a3idat bayanat ma7alliya f milaf","Site web","Images","Chabaka"],["Décorateur kaybda b...","@","#","$","%"],["Générateur kaysta3mel kalima...","yield","return ghir","break","pass"],["Lambda hiya...","Fonction sghira bla ism","Hal9a","Classe","Variable globale"],["Regex kaytsta3mel bach...","N9allbou 3la anmat f nass","7issab","Rasm","Tartib"],["assert f ikhtibarat kaydir...","Kayt2akked belli chart s7i7","Kaybeyyen nass","Kay9ra milaf","Kayzid variable"]],
+JavaScript:[["Kifach kat3len 3la variable ma katbeddelch?","const x = 5","let x = 5 ghir","var x = 5 ghir","final x = 5"],["Kifach katkteb ta3li9 f JavaScript?","// commentaire","# commentaire","-- commentaire","% commentaire"],["Chnou kaydir console.log()?","Kaybeyyen f console dyal motassaffi7","Kayssayeb saf7a","Kaymesa7 variable","Kay9ra men clavier"],["DOM howa...","Tamtil l saf7at HTML li JavaScript y9der ybeddelha","9a3idat bayanat","Langue","Serveur"],["addEventListener kaydir...","Kaytsenna 7adat, b7al click","Kayssayeb milaf","Kay7seb","Kayratteb"],["fetch kaytsta3mel bach...","Nssayftou talabat HTTP l API","Rasm","Audio","Tartib"],["async / await kay3awnou bach...","Code kaytsenna natija bla ma y7abbes baqi","Boucles","CSS","HTML"],["localStorage kaykhazzen...","Bayanat f motassaffi7, hta men be3d ma tsedd saf7a","F serveur","Ghir f RAM","Ghir sowar"],["JSON.parse kaydir...","Kay7awwel nass JSON l objet","Kayssayeb JSON","Kaymesa7 objet","Kayratteb"],["map() 3la tableau kaydir...","Kay7awwel kol element w kayrje3 tableau jdid","Kaymesa7 kolchi","Ghir kay7seb majmou3","Ghir kayssaffi"],["filter() kaydir...","Kaykhtar ghir elements li kay7a99ou chart","Kaybeddel kolchi","Kayzid element","Kayratteb"],["=== kat3ni...","Mosawat sarima: nafs 9ima w nafs naw3","Isnad 9ima","Mokhtalif","Akbar"],["Fonction sahmiya katkteb...","const f = () => {}","def f()","fun f()","proc f()"],["setTimeout kaydir...","Kaynaffed code men be3d modda","Hal9a bla nihaya","Kaywa99ef programme","Kayssayeb timer f HTML"],["Objet f JavaScript kaytktb...","{nom: \"x\", age: 3}","[1,2,3]","(1,2)","\"objet\""],["try / catch kaytsta3mel bach...","Nta3amlou m3a akhata2","Hal9a","Nssaybou saf7a","Style"],["class f JavaScript katsta3mel bach...","Nssaybou namoudaj l objets","Ghir CSS","Variable","Hal9a"],["Module kaytsadder b...","export","print","echo","return ghir"],["Spread ... kaydir...","Kaynchor elements dyal objet wla tableau","Kaymesa7","Kay7seb","Commentaire"],["Regex f JavaScript kaytktb bin...","/motif/","#motif#","\"motif\" ghir","<motif>"]],
+PHP:[["Variable f PHP katbda b...","$","@","#","%"],["Kifach katbeyyen nass f PHP?","echo","print, ghir f Python","console.log","printf ghir"],["Code PHP kaybda b...","<?php","<php>","<%","{php}"],["Tableau irtibati kaytktb...","[\"nom\" => \"x\"]","{\"nom\": \"x\"}","(nom = x)","<nom>x</nom>"],["$_POST kayjib bayanat men...","Formulaire b tari9at POST","Ghir men URL","Cookie","Fichier"],["$_GET kayjib bayanat men...","URL (query string)","Formulaire POST","Session","9a3idat bayanat"],["session_start() kaydir...","Kaybda jalsa dyal mosta3mil","Kaymesa7 jalsa","Kayssayeb cookie","Kayttassel b 9a3idat bayanat"],["include kaydir...","Kaydkhel milaf PHP akhor","Kaymesa7 milaf","Kayssayeb classe","Kaybeyyen soura"],["PDO kaytsta3mel bach...","Nttasslou b 9a3idat bayanat b aman","Rasm","Email","CSS"],["password_hash kaydir...","Kay7awwel kalimat sirr l hash amen","Kaychaffer soura","Kaymesa7 kalimat sirr","Kay9ra kalimat sirr"],["htmlspecialchars kay3awen bach...","N7amiw 3ard men XSS","Tartib","7issab","Upload"],["Fonction f PHP katssayeb b...","function smiya() {}","def smiya():","fun smiya()","proc smiya()"],["Kifach katkteb ta3li9 f PHP?","// wla #","-- ghir","%","/* ghir la */"],["json_encode kaydir...","Kay7awwel bayanat l JSON","Kay9ra JSON","Kaymesa7 bayanat","Kayratteb"],["$_FILES kaytsta3mel bach...","Raf3 milaffat","Jalasat (Sessions)","Cookies","Email"],["mail() kaytsta3mel bach...","Nssayftou email","N9raw email","Spam protection","9a3idat bayanat"],["Classe f PHP katssayeb b...","class Smiya {}","def Smiya","struct Smiya","object Smiya"],["Wirata f PHP katdar b kalima...","extends","inherits","super","parent ghir"],["try / catch kaytsta3mel bach...","Traitement erreurs/exceptions","Hal9a","Formulaire","Style"],["API REST ghaliban katrje3...","JSON","Ghir HTML","Image","PDF"]],
+C:[["Programme C kaybda men fonction...","main()","start()","init()","run()"],["Kifach katbeyyen nass f C?","printf()","echo","print()","console.log"],["scanf kaytsta3mel bach...","N9raw men clavier","3ard","Ghir milaf","Tartib"],["#include <stdio.h> kayjib...","Dawwal dokhol w khoroj, b7al printf","Rosomat","Chabaka","9a3idat bayanat"],["Variable dyal 3adad s7i7 kat3len...","int x = 5;","integer x = 5","x := 5","let x = 5"],["Pointeur kaykhazzen...","3onwan f dakira","9ima nassiya","Fichier","Ghir fonction"],["&x kat3ni...","3onwan dyal x","9imat x","x + 1","Naw3 x"],["*p kat3ni...","9ima li kayn f 3onwan p","3onwan p","p * 2","Naw3 p"],["malloc kaydir...","Kay7ajaz blassa f dakira","Kay7arrar dakira","Tartib","3ard"],["free kaydir...","Kay7arrar dakira li t7ajzat b malloc","Kay7ajaz dakira","Kayssedd milaf","Kaykhrej men programme"],["struct kaytsta3mel bach...","Njma3ou bayanat mokhtalifa f naw3 wa7ed","Hal9a","Fonction","Ghir tableau"],["Tableau f C kay3len...","int t[5];","int t = [5];","array t(5);","list t[5];"],["String f C howa...","Tableau dyal char kayssali b \\0","Naw3 string deja kayn","Objet","Nombre"],["strlen kay7seb...","Tol silsila","Majmou3","3onwan","3adad stor"],["FILE* kaytsta3mel bach...","Nta3amlou m3a milaffat","Chabaka","Rosomat","Mémoire"],["enum kaytsta3mel bach...","Nssaybou lista dyal tawabit b asma2","Hal9a","Tableau","Pointeur"],["#define kaydir...","Kay3arref tabit wla macro","Variable","Fonction","Fichier"],["Récursion hiya...","Fonction kat3ayyet l rasha","Hal9a bla nihaya","Tartib","Pointeur"],["Lista mortabita katsta3mel...","3o9ad fihom pointeurs kayddiw l 3o9da li jaya","Tableau tabet","Fichier","Enum"],["Milaf header .h kay7tawi 3la...","Tasri7at dyal dawwal w anwa3","Ghir code kaytnaffed","Images","Bayanat"]]};
+
+function shuffleOpts(correct,wrongs,r){let w=[...new Set(wrongs.filter(x=>x!==correct))];let pad=["walo men hadou","ghadi yw9a3 khata2","ma kaynach"];for(let i=0;w.length<3;i++)if(!w.includes(pad[i]))w.push(pad[i]);let o=[correct,...w.slice(0,3)];for(let i=o.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{opts:o,ans:o.indexOf(correct)}}
+
+const SYNTAX={
+Python:{decl:(n,v)=>n+" = "+v,print:e=>"print("+e+")",arr:a=>"["+a.join(", ")+"]",len:n=>"len("+n+")",bool:b=>b?"True":"False",and:"and",or:"or",not:"not ",eq:"==",semi:"",str:s=>'"'+s+'"'},
+JavaScript:{decl:(n,v)=>"let "+n+" = "+v+";",print:e=>"console.log("+e+");",arr:a=>"["+a.join(", ")+"]",len:n=>n+".length",bool:b=>b?"true":"false",and:"&&",or:"||",not:"!",eq:"===",semi:";",str:s=>'"'+s+'"'},
+PHP:{decl:(n,v)=>"$"+n+" = "+v+";",print:e=>"echo "+e+";",arr:a=>"["+a.join(", ")+"]",len:n=>"count($"+n+")",bool:b=>b?"true":"false",and:"&&",or:"||",not:"!",eq:"==",semi:";",str:s=>'"'+s+'"'},
+C:{decl:(n,v)=>"int "+n+" = "+v+";",print:e=>'printf("%d", '+e+");",arr:null,len:null,bool:b=>b?"1":"0",and:"&&",or:"||",not:"!",eq:"==",semi:";",str:s=>'"'+s+'"'}};
+function varName(lang,n){return lang==="PHP"?"$"+n:n}
+
+function codeQuestion(lang,serie,r){
+ const S=SYNTAX[lang],d=1+Math.floor(serie/6); // difficulté
+ const ri=(min,max)=>min+Math.floor(r()*(max-min+1));
+ const a=ri(2,9*d+4),b=ri(2,9*d+3),c=ri(2,6+d);
+ let types=["arith","update","cond","compare"];
+ if(serie>=3)types.push("str"); if(serie>=6)types.push("loop");
+ if(serie>=7&&lang!=="C")types.push("array"); if(serie>=7&&lang==="C")types.push("arrayC");
+ if(serie>=10)types.push("func"); if(serie>=5)types.push("mod");
+ if(serie>=8)types.push("bool"); if(serie>=12)types.push("precedence");
+ if(serie>=9&&lang!=="C")types.push("push");
+ types.push("concept","concept");
+ const t=types[Math.floor(r()*types.length)];
+ const x=varName(lang,"x"),y=varName(lang,"y");
+ if(t==="arith"){let ops=[["+",a+b],["-",a-b],["*",a*b]];let o=ops[Math.floor(r()*ops.length)];
+   return makeQ("Chnou ghadi ytbeyyen?",S.decl("x",a)+"\n"+S.decl("y",b)+"\n"+S.print(x+" "+o[0]+" "+y),o[1],numWrongs(o[1],r))}
+ if(t==="update"){let v=a+b*c;let code=lang==="C"?"int x = "+a+";\nx = x + "+b+" * "+c+";\n"+S.print("x"):S.decl("x",a)+"\n"+x+" = "+x+" + "+b+" * "+c+S.semi+"\n"+S.print(x);
+   return makeQ("Chnou hiya 9imat x f akhir?",code,v,numWrongs(v,r))}
+ if(t==="cond"){let res=a>b?"kbir":"sghir";let code;
+   if(lang==="Python")code="x = "+a+"\nif x > "+b+':\n    print("kbir")\nelse:\n    print("sghir")';
+   else if(lang==="PHP")code="$x = "+a+";\nif ($x > "+b+') { echo "kbir"; } else { echo "sghir"; }';
+   else if(lang==="C")code="int x = "+a+";\nif (x > "+b+') printf("kbir"); else printf("sghir");';
+   else code="let x = "+a+";\nif (x > "+b+') console.log("kbir"); else console.log("sghir");';
+   return makeQ("Chnou ghadi ytbeyyen?",code,res,[res==="kbir"?"sghir":"kbir","walo","ghadi yw9a3 khata2"])}
+ if(t==="compare"){let res=a>=b;let code=S.decl("x",a)+"\n"+S.print(x+" >= "+b);
+   return makeQ("Chnou hiya natijat mo9arana?",code,S.bool(res),[S.bool(!res),"ghadi yw9a3 khata2",String(a-b)])}
+ if(t==="str"){let words=["salam","darija","python","code","quiz","web","dev","site"];let w=words[Math.floor(r()*words.length)];
+   if(lang==="C")return makeQ("Ch7al tol had silsila, bla \\0?",'char s[] = "'+w+'";\nprintf("%zu", strlen(s));',w.length,numWrongs(w.length,r));
+   let lenExpr=lang==="Python"?"len(s)":lang==="PHP"?"strlen($s)":"s.length";
+   let decl=lang==="PHP"?varName(lang,"s")+' = "'+w+'";':(lang==="JavaScript"?"let ":"")+'s = "'+w+'"'+S.semi;
+   return makeQ("Chnou ghadi ytbeyyen?",decl+"\n"+S.print(lenExpr),w.length,numWrongs(w.length,r))}
+ if(t==="loop"){let n=ri(3,6+d),sum=n*(n+1)/2;let code;
+   if(lang==="Python")code="s = 0\nfor i in range(1, "+(n+1)+"):\n    s = s + i\nprint(s)";
+   else if(lang==="PHP")code="$s = 0;\nfor ($i = 1; $i <= "+n+"; $i++) { $s = $s + $i; }\necho $s;";
+   else if(lang==="C")code="int s = 0;\nfor (int i = 1; i <= "+n+"; i++) s = s + i;\n"+S.print("s");
+   else code="let s = 0;\nfor (let i = 1; i <= "+n+"; i++) s = s + i;\nconsole.log(s);";
+   return makeQ("Chnou howa majmou3 li ghadi ytbeyyen?",code,sum,numWrongs(sum,r))}
+ if(t==="array"||t==="arrayC"){let arr=[ri(2,20),ri(2,20),ri(2,20),ri(2,20)];let idx=ri(0,3);
+   let code=lang==="C"?"int t[4] = {"+arr.join(", ")+"};\n"+S.print("t["+idx+"]"):S.decl("t",S.arr(arr))+"\n"+S.print(varName(lang,"t")+"["+idx+"]");
+   return makeQ("Tartib kaybda b sifr (0). Chnou ghadi ytbeyyen?",code,arr[idx],[...new Set(arr.filter(v=>v!==arr[idx]))].concat(numWrongs(arr[idx],r)).slice(0,3))}
+ if(t==="push"){let arr=[ri(2,15),ri(2,15),ri(2,15)];let add=ri(2,15);let code;
+   if(lang==="Python")code="t = ["+arr.join(", ")+"]\nt.append("+add+")\nprint(len(t))";
+   else if(lang==="PHP")code="$t = ["+arr.join(", ")+"];\n$t[] = "+add+";\necho count($t);";
+   else code="let t = ["+arr.join(", ")+"];\nt.push("+add+");\nconsole.log(t.length);";
+   return makeQ("Ch7al ghadi iwelliw elements?",code,4,numWrongs(4,r))}
+ if(t==="func"){let v=a*c+b;let code;
+   if(lang==="Python")code="def f(n):\n    return n * "+c+" + "+b+"\nprint(f("+a+"))";
+   else if(lang==="PHP")code="function f($n) { return $n * "+c+" + "+b+"; }\necho f("+a+");";
+   else if(lang==="C")code="int f(int n) { return n * "+c+" + "+b+"; }\n"+S.print("f("+a+")");
+   else code="function f(n) { return n * "+c+" + "+b+"; }\nconsole.log(f("+a+"));";
+   return makeQ("Chnou ghadi trje3 fonction?",code,v,numWrongs(v,r))}
+ if(t==="mod"){let v=a%b;let code=S.decl("x",a)+"\n"+S.print(x+" % "+b);
+   return makeQ("% howa ba9i 9isma. Chnou hiya natija?",code,v,numWrongs(v,r))}
+ if(t==="bool"){let p=a>b,q=b>c,useAnd=r()<.5,res=useAnd?(p&&q):(p||q);
+   let code=S.decl("x",a)+"\n"+S.print("("+x+" > "+b+") "+(useAnd?S.and:S.or)+" ("+b+" > "+c+")");
+   return makeQ("Chnou hiya natija manti9iya?",code,S.bool(res),[S.bool(!res),"ghadi yw9a3 khata2",String(a)])}
+ if(t==="precedence"){let v=a+b*c-a;let code=S.print(a+" + "+b+" * "+c+" - "+a);
+   return makeQ("Chnou hiya natija? Rod bal: darb kayt7seb 9bel.",code,v,numWrongs(v,r))}
+ let bank=CONCEPTS[lang];let upto=Math.max(4,Math.ceil(bank.length*(serie+4)/34));let f=bank[Math.floor(r()*Math.min(bank.length,upto))];
+ return makeQ(f[0],"",f[1],[f[2],f[3],f[4]]);
+}
+
+function factQuestion(bank,serie,r,langName){
+ const ri=(min,max)=>min+Math.floor(r()*(max-min+1));
+ // séries avancées: faits de fin de banque plus souvent
+ let pool=bank;
+ if(serie>=20)pool=bank.slice(Math.floor(bank.length/2));
+ else if(serie<=8)pool=bank.slice(0,Math.ceil(bank.length*0.65));
+ let f=pool[Math.floor(r()*pool.length)];
+ let others=bank.filter(x=>x!==f);
+ let pick=()=>others.splice(Math.floor(r()*others.length),1)[0];
+ if(r()<0.55){let w=[pick()[1],pick()[1],pick()[1]];
+   return makeQ("Chnou dawr dyal "+f[0]+" f "+langName+"?","",f[1],w);}
+ let w=[pick()[0],pick()[0],pick()[0]];
+ return makeQ("Chnou li kaytsta3mel bach: "+f[1]+"?","",f[0],w);
+}
+function extraQuestion(lang,serie,r){
+ const ri=(min,max)=>min+Math.floor(r()*(max-min+1));
+ if(lang==="HTML"){
+  let kind=ri(0,5);
+  if(kind===0){let n=ri(2,9);let items=Array.from({length:n},(_,i)=>"  <li>Element "+(i+1)+"</li>").join("\n");
+   return makeQ("Ch7al men element <li> kayn f had lista?","<ul>\n"+items+"\n</ul>",n,numWrongs(n,r));}
+  if(kind===1){let types=[["email","3onwan email"],["password","kalimat sirr mkhabya"],["number","3adad"],["date","tarikh"],["checkbox","khana dyal ikhtiyar"],["radio","ikhtiyar wa7ed men majmou3a"],["submit","tsayfet formulaire"],["file","tkhtar milaf bach raf3ou"],["tel","ra9m téléphone"],["search","ba7t"]];
+   let f=types[ri(0,types.length-1)];let w=types.filter(x=>x!==f).sort(()=>r()-.5).slice(0,3).map(x=>x[1]);
+   return makeQ("Input type=\""+f[0]+"\" kaytsta3mel l ach?",'<input type="'+f[0]+'">',f[1],w);}
+  if(kind===2){let attrs=[["href","wijhat rabt f <a>"],["src","masdar soura wla milaf"],["alt","nass badil l soura"],["class","majmou3a dyal styles CSS"],["id","mo3arrif wa7ed"],["placeholder","nass kayban f khana mli katkon khawya"],["required","khana darouriya"],["target=\"_blank\"","kayfta7 rabt f onglet jdid"],["lang","loghat saf7a"],["charset","tarmiz 7orof, b7al UTF-8"]];
+   let f=attrs[ri(0,attrs.length-1)];let w=attrs.filter(x=>x!==f).sort(()=>r()-.5).slice(0,3).map(x=>x[1]);
+   return makeQ("Attribut "+f[0]+", chnou kaydir?","",f[1],w);}
+  if(kind===3){let lvl=ri(1,6);
+   return makeQ("Chnou howa 3onwan moustawa "+lvl+"?","", "<h"+lvl+">",["<h"+(lvl%6+1)+">","<title"+lvl+">","<head"+lvl+">"]);}
+  if(kind===4){let n=ri(2,5);let code="<div>".repeat(n)+"Salam"+"</div>".repeat(n);
+   return makeQ("Ch7al men <div> maftou7a kayn f had code?",code,n,numWrongs(n,r));}
+  let rows=ri(2,7),cols=ri(2,6);
+  return makeQ("Jadwal fih "+rows+" dyal stor, w kol satr fih "+cols+" dyal khanat, zayd satr 3onwan fih "+cols+" dyal th. Ch7al men khana kayn f majmou3 (td + th)?","<table>...</table>",(rows+1)*cols,numWrongs((rows+1)*cols,r));
+ }
+ if(lang==="CSS"){
+  let kind=ri(0,5);
+  if(kind===0){let rem=[0.5,1,1.5,2,2.5,3][ri(0,5)];let px=rem*16;
+   return makeQ("Ila kan font-size dyal asl 16px, ch7al hiya "+rem+"rem b px?","font-size: "+rem+"rem;",px+"px",[(px+4)+"px",(px-4)+"px",rem+"px"]);}
+  if(kind===1){let cont=[400,600,800,1000][ri(0,3)],pct=[25,50,75,10,20][ri(0,4)];let v=cont*pct/100;
+   return makeQ("Container 3ardou "+cont+"px, w element width dyalo "+pct+"%. Ch7al ghadi ykoun 3ardou?",".box{width:"+pct+"%}",v+"px",[(v+20)+"px",(v-20)+"px",pct+"px"]);}
+  if(kind===2){let n=ri(2,5),w=ri(50,150),gap=ri(5,25);let total=n*w+(n-1)*gap;
+   return makeQ("Flex: "+n+" dyal elements, kol wa7ed fihom "+w+"px, w gap "+gap+"px. Ch7al howa 3ard kamel?","display:flex;gap:"+gap+"px",total+"px",[(n*w+n*gap)+"px",(n*w)+"px",(total-gap)+"px"]);}
+  if(kind===3){let cols=ri(2,6),cont=[600,900,1200][ri(0,2)];let v=cont/cols;
+   return makeQ("Grid fih "+cols+" dyal a3mida mtsawya f container 3ardou "+cont+"px, bla gap. Ch7al 3ard kol 3amoud?","grid-template-columns:repeat("+cols+",1fr)",v+"px",[(v+30)+"px",(v-30)+"px",cols+"px"]);}
+  if(kind===4){let sels=[["#id","id, w 3ndo akbar awlawiya"],[".class","class"],["p","element"],["*","universel, w 3ndo asghar awlawiya"]];
+   let f=sels[ri(0,3)];
+   return makeQ("Sélecteur "+f[0]+", chnou howa naw3 dyalo?","",f[1],sels.filter(x=>x!==f).map(x=>x[1]));}
+  let op=[0.25,0.5,0.75][ri(0,2)];
+  return makeQ("opacity: "+op+" kat3ni element bayen b ch7al f miya?","opacity: "+op,(op*100)+"%",[(op*10)+"%","100%","0%"]);
+ }
+ // SQL
+ let vals=Array.from({length:ri(4,7)},()=>ri(5,95));let kind=ri(0,5);
+ let tbl="produits(prix): "+vals.join(", ");
+ if(kind===0){let th=ri(20,80);let cnt=vals.filter(v=>v>th).length;
+  return makeQ(tbl+"\nCh7al men satr ghadi yrje3?","SELECT * FROM produits WHERE prix > "+th+";",cnt,numWrongs(cnt,r));}
+ if(kind===1){let sorted=[...vals].sort((a,b)=>a-b);
+  return makeQ(tbl+"\nChnou hiya awwal 9ima f natija?","SELECT prix FROM produits ORDER BY prix ASC;",sorted[0],[sorted[sorted.length-1],sorted[1],vals[0]].filter((v,i,a)=>a.indexOf(v)===i).concat(numWrongs(sorted[0],r)).slice(0,3));}
+ if(kind===2){let sorted=[...vals].sort((a,b)=>b-a);let lim=ri(2,3);
+  return makeQ(tbl+"\nChnou hiya akhir 9ima f natija (LIMIT "+lim+")?","SELECT prix FROM produits ORDER BY prix DESC LIMIT "+lim+";",sorted[lim-1],numWrongs(sorted[lim-1],r));}
+ if(kind===3){let avg=Math.round(vals.reduce((s,v)=>s+v,0)/vals.length*10)/10;
+  return makeQ(tbl+"\nAVG(prix) 9rib l ch7al?","SELECT AVG(prix) FROM produits;",avg,numWrongs(Math.round(avg),r).map(x=>x));}
+ if(kind===4){let th=ri(20,80);let cnt=vals.filter(v=>v<=th).length;
+  return makeQ(tbl+"\nCh7al men satr ghadi ytmesa7?","DELETE FROM produits WHERE prix <= "+th+";",cnt,numWrongs(cnt,r));}
+ let mn=Math.min(...vals),mx=Math.max(...vals);
+ return makeQ(tbl+"\nChnou natija?","SELECT MAX(prix) - MIN(prix) FROM produits;",mx-mn,numWrongs(mx-mn,r));
+}
+
+function genQuestion(lang,serie,qi,attempt){
+ const seed=hashStr(lang+"|"+serie+"|"+qi+"|"+(attempt||0));
+ const r=mulberry(seed);let q;
+ if(lang==="HTML")q=(qi%2===1)?extraQuestion(lang,serie,r):factQuestion(HTML_FACTS,serie,r,"HTML");
+ else if(lang==="CSS")q=(qi%2===1)?extraQuestion(lang,serie,r):factQuestion(CSS_FACTS,serie,r,"CSS");
+ else if(lang==="SQL")q=(qi%2===1)?extraQuestion(lang,serie,r):factQuestion(SQL_FACTS,serie,r,"SQL");
+ else q=codeQuestion(lang,serie,r);
+ const sh=shuffleOpts(q.correct,q.wrongs,r);
+ return{q:q.q,code:q.code,opts:sh.opts,ans:sh.ans,tag:lang+" • Série "+serie+" • "+TOPICS[lang][serie-1]};
+}
+function genSeries(lang,serie){
+ let out=[],seen=new Set();
+ for(let i=0;i<30;i++){let q,att=0;
+   do{q=genQuestion(lang,serie,i,att++);}while(seen.has(q.q+"|"+q.code)&&att<25);
+   seen.add(q.q+"|"+q.code);out.push(q);}
+ return out;
+}
+/*__GEN_END__*/
+
+/* ---- UI ---- */
+let curLang=null,curSerie=1,questions=[],idx=0,score=0,correctCount=0,answered=false;
+let answers=Array(30).fill(null),completed={},currentScreen="home";
+function persist(){try{let st={v:10,screen:currentScreen,lang:curLang,serie:curSerie,idx:idx,score:score,correctCount:correctCount,answers:answers,completed:completed};let j=JSON.stringify(st);try{localStorage.setItem("dd_state_v3",j)}catch(e){}try{if(window.AndroidStore&&window.AndroidStore.saveState)window.AndroidStore.saveState(j)}catch(e){}}catch(e){}}
+function loadSaved(){let j=null;try{j=localStorage.getItem("dd_state_v3")}catch(e){}
+ if(!j){try{if(window.AndroidStore&&window.AndroidStore.loadState)j=window.AndroidStore.loadState()}catch(e){}}
+ if(!j)return null;try{return JSON.parse(j)}catch(e){return null}}
+const I18N={
+darija:{homeSub:"Khtar logha li bghiti tkhdem biha.<br>Kol logha fiha <b>30 série</b>, w kol série fiha <b>30 sou2al</b>, men sahl l s3ib b tadrij.",choose:"🎯 Khtar logha",backLangs:"← Rje3 l loghat",quit:"← Khrej men série",nextQ:"Sou2al li jay →",seeScore:"Chouf natija kamla 🏆",nextSerie:"Série li jaya →",retry:"↻ 3awed nafs série",backSeries:"Rje3 l sériyat",otherLang:"Khtar logha okhra",seriesSub:"30 série b tadrij: série oula sahla, w kol ma tzedti f sériyat katzzad so3ouba. Kol série fiha 30 sou2al, w natija kamla hiya /30, hit kol jawab s7i7 b no9ta wa7da.",question:"Sou2al",score:"No9at",serie:"Série",questions:"sou2al",easy:"🟢 Sahl",mid:"🟡 Motawassit",hard:"🔴 S3ib",completed:"kamlat!",detail:(c,b)=>"Jawbti s7i7 3la "+c+" sou2al men 30 ("+Math.round(c/30*100)+"%). A7san natija dyalek f had série hiya "+b+"/30.",msg:sc=>sc>=27?"🏆 Momtaz! Rak wajed l série li jaya.":sc>=20?"👏 Mzyan bzaf! Kammel b nafs watira.":sc>=12?"💪 Bidaya mzyana. 3awed série bach t7assen moustawa dyalek.":"📚 Ma tkhafch. 3awed série, w ghadi t7assen b tadrij.",cardDone:(d,t)=>"✅ Kammelti "+d+" men 30 série • A7san majmou3: "+t+"/900",cardStart:"Ma bditi ba9i — bda b série oula"}};
+function T(){return I18N.darija}
+function applyI18n(){let t=T();document.documentElement.lang="fr";document.documentElement.dir="ltr";
+ let set=(id,v,html)=>{let e=document.getElementById(id);if(e){if(html)e.innerHTML=v;else e.textContent=v}};
+ set("homeSub",t.homeSub,true);set("chooseLangTitle",t.choose);
+ set("backLangsBtn",t.backLangs);set("quitBtn",t.quit);
+ set("retryBtn",t.retry);set("backSeriesBtn",t.backSeries);
+ set("otherLangBtn",t.otherLang);set("nextSerieBtn",t.nextSerie);
+ renderHome();
+ if(curLang){let ss=document.getElementById("seriesSub");if(ss)ss.textContent=t.seriesSub}
+ let nb=document.getElementById("nextBtn");if(nb&&questions.length)nb.textContent=idx===29?t.seeScore:t.nextQ;
+ let qc=document.getElementById("qCount");if(qc&&questions.length)qc.textContent=t.question+" "+(idx+1)+" / 30";
+ let qs=document.getElementById("qScore");if(qs&&questions.length)qs.textContent=t.score+": "+score+" / 30";}
+function bestKey(l,s){return "dd_best_"+l+"_"+s}
+function getBest(l,s){try{let v=parseInt(localStorage.getItem(bestKey(l,s))||"0");if(v>30){v=Math.round(v/10);localStorage.setItem(bestKey(l,s),String(v))}return Math.max(0,Math.min(30,v))}catch(e){return 0}}
+function setBest(l,s,v){try{if(v>getBest(l,s))localStorage.setItem(bestKey(l,s),String(v))}catch(e){}}
+function show(id){currentScreen=id;["home","seriesScreen","quizScreen","resultScreen"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0);persist()}
+function diffLabel(s){let t=T();return s<=10?t.easy:s<=20?t.mid:t.hard}
+
+function renderHome(){
+ const box=document.getElementById("langs");box.innerHTML="";
+ LANGS.forEach(([name,ico,color])=>{
+  let done=0,total=0;for(let s=1;s<=30;s++){let b=getBest(name,s);if(b>0||completed[name+"_"+s])done++;total+=b}
+  let btn=document.createElement("button");btn.className="lang";btn.style.borderColor=color;
+  btn.innerHTML='<span class="ico" style="color:'+color+'">'+ico+" "+name+'</span><small>30 × 30<br>'+(done?T().cardDone(done,total):T().cardStart)+"</small>";
+  btn.onclick=()=>openLang(name);box.appendChild(btn);});
+}
+function showHome(){renderHome();show("home")}
+function openLang(name){curLang=name;
+ document.getElementById("seriesTitle").innerHTML=name+" <span class='dev'>Quiz</span>";
+ document.getElementById("seriesSub").textContent=T().seriesSub;
+ const list=document.getElementById("seriesList");list.innerHTML="";
+ TOPICS[name].forEach((topic,i)=>{let s=i+1,b=getBest(name,s);
+  let btn=document.createElement("button");btn.className="serie";
+  btn.innerHTML='<span class="num">'+s+'</span><span><b>'+T().serie+' '+s+": "+topic+'</b><small>'+diffLabel(s)+" • 30 "+T().questions+"</small></span>"+((b||completed[name+"_"+s])?'<span class="best">✅ ★ '+b+"/30</span>":"");
+  btn.onclick=()=>startSerie(s);list.appendChild(btn);});
+ show("seriesScreen");}
+function startSerie(s){curSerie=s;questions=genSeries(curLang,s);idx=0;score=0;correctCount=0;answers=Array(30).fill(null);show("quizScreen");renderQ()}
+function renderQ(){answered=false;let q=questions[idx];
+ document.getElementById("qCount").textContent=T().question+" "+(idx+1)+" / 30";
+ document.getElementById("qScore").textContent=T().score+": "+score+" / 30";
+ document.getElementById("qBar").style.width=(idx/30*100)+"%";
+ document.getElementById("qTag").textContent=q.tag+" • "+diffLabel(curSerie);
+ document.getElementById("qText").textContent=q.q;
+ let code=document.getElementById("qCode");
+ if(q.code){code.textContent=q.code;code.classList.remove("hidden")}else code.classList.add("hidden");
+ let box=document.getElementById("qOpts");box.innerHTML="";
+ q.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="opt";let lt=document.createElement("span");lt.className="letter";lt.textContent="ABCD"[i];let tx=document.createElement("span");tx.className="optText";tx.textContent=opt;b.appendChild(lt);b.appendChild(tx);b.setAttribute("aria-label","Ikhtiyar "+"ABCD"[i]+": "+opt);b.onclick=()=>answer(i,b);box.appendChild(b)});
+ document.getElementById("qFeedback").style.display="none";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("nextBtn").textContent=idx===29?T().seeScore:T().nextQ;
+ if(answers[idx]!==null&&answers[idx]!==undefined){showAnswerState(answers[idx])}
+ persist();
+}
+function feedbackText(i){let q=questions[idx],L="ABCD";
+ if(i===q.ans)return "A7sant! Jawabok s7i7.";
+ return "Jawabok khata2. Jawab s7i7 howa "+L[q.ans]+": "+q.opts[q.ans]+"."}
+function showAnswerState(i){answered=true;let q=questions[idx];
+ let opts=document.querySelectorAll("#qOpts .opt");
+ if(opts[q.ans])opts[q.ans].classList.add("good");
+ if(i!==q.ans&&opts[i])opts[i].classList.add("bad");
+ document.getElementById("qScore").textContent=T().score+": "+score+" / 30";
+ document.getElementById("qBar").style.width=((idx+1)/30*100)+"%";
+ let fb=document.getElementById("qFeedback");fb.textContent=(i===q.ans?"✅ ":"❌ ")+feedbackText(i);fb.style.display="block";
+ document.getElementById("nextBtn").style.display="block";}
+function answer(i,btn){if(answered)return;let q=questions[idx];
+ answers[idx]=i;
+ if(i===q.ans){score+=1;correctCount++}
+ showAnswerState(i);persist();}
+function nextQ(){if(idx<29){idx++;renderQ()}else showResult()}
+function showResult(){setBest(curLang,curSerie,score);completed[curLang+"_"+curSerie]=true;show("resultScreen");persist();
+ document.getElementById("resTitle").textContent=curLang+" — "+T().serie+" "+curSerie+" "+T().completed;
+ document.getElementById("resScore").textContent=score+" / 30";
+ document.getElementById("resDetail").textContent=T().detail(correctCount,getBest(curLang,curSerie));
+ document.getElementById("resMsg").textContent=T().msg(score);
+ document.getElementById("nextSerieBtn").style.display=curSerie<30?"block":"none";}
+function playNextSerie(){if(curSerie<30)startSerie(curSerie+1)}
+function retrySerie(){startSerie(curSerie)}
+function backToSeries(){openLang(curLang)}
+function quitQuiz(){openLang(curLang)}
+
+/* intro animation */
+(function(){let title="DarijaDev",el=document.getElementById("introTitle");
+ title.split("").forEach((ch,i)=>{let s=document.createElement("span");s.textContent=ch;
+  if(i>=6)s.className="dev";s.style.animationDelay=(0.35+i*0.07)+"s";el.appendChild(s)});
+ let intro=document.getElementById("intro"),audio=document.getElementById("introAudio"),done=false;
+ let hide=()=>{if(done)return;done=true;try{audio.pause();audio.currentTime=0}catch(e){}intro.classList.add("hide")};
+ document.getElementById("skipIntro").onclick=e=>{e.stopPropagation();hide()};
+ intro.onclick=hide;
+ audio.onended=()=>setTimeout(hide,350);
+ let p=audio.play(); if(p&&p.catch)p.catch(()=>{});
+ setTimeout(hide,4800);})();
+/* restore exact state after closing/reopening */
+(function restoreState(){let st=loadSaved();
+ if(!st||!st.lang||!TOPICS[st.lang]){applyI18n();renderHome();persist();return}
+ curLang=st.lang;curSerie=Math.max(1,Math.min(30,parseInt(st.serie)||1));
+ idx=Math.max(0,Math.min(29,parseInt(st.idx)||0));
+ score=Math.max(0,Math.min(30,parseInt(st.score)||0));
+ correctCount=Math.max(0,Math.min(30,parseInt(st.correctCount)||score));
+ answers=Array.isArray(st.answers)?st.answers.slice(0,30):Array(30).fill(null);
+ while(answers.length<30)answers.push(null);
+ completed=(st.completed&&typeof st.completed==="object")?st.completed:{};
+ applyI18n();
+ if(st.screen==="quizScreen"){questions=genSeries(curLang,curSerie);show("quizScreen");renderQ()}
+ else if(st.screen==="resultScreen"){questions=genSeries(curLang,curSerie);showResult()}
+ else if(st.screen==="seriesScreen"){openLang(curLang)}
+ else{renderHome();show("home")}
+ persist();})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body></html>
